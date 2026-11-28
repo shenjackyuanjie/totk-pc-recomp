@@ -66,6 +66,7 @@ TESTS = {
     'crit_path_test':           ('.venv', None, [], ''),
     'perf_summary_test':        ('.venv', None, [], ''),
     'pack_shader_cache_test':   ('.venv', None, [], ''),
+    'shader_list_prepare_test': ('.venv-py314', None, [], ''),
     'spin_waits_test':          ('.venv', None, [], ''),
     'prof_report_test':         ('.venv', None, [], ''),
     'worktree_test':            ('.venv', None, [], ''),
