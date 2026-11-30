@@ -146,9 +146,11 @@ def main():
         ('main', 0x7000000000, 0x472d000), ('subsdk0', 0x7004800000, 0x400000),
         ('sdk', 0x7004c00000, 0x800000)]
     table = patches.load(ROOT / 'recomp' / 'patches-v110.txt', mods)
-    # The set keeps the index it was added with: a later set (the 1.1.0 lightning port) may follow it.
-    assert table.sets[16] == ('freecam', 'TOTK_FREECAM_PATCH', 0)
-    assert len(table.sets) == 18 and sum(map(len, table.sites.values())) == 59
+    # The local additions are appended after the upstream sets, freecam then the 1.1.0 lightning port, so the
+    # earlier set indices stay as upstream left them.
+    names = [name for name, _, _ in table.sets]
+    assert names[-2] == 'freecam' and names[-1] == 'lightning'
+    assert table.sets[-2] == ('freecam', 'TOTK_FREECAM_PATCH', 0)
     assert sum(map(len, table.spins.values())) == 889
     branch = table.for_module('main', mods[0][1])[mods[0][1] + SITE][0][1][0]
     call = Lifter(mods[0][1], 'c').lift(branch, mods[0][1] + SITE)

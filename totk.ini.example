@@ -58,9 +58,20 @@
 # interrupt that lands inside a port function is refused. 0 or 1. Default: on. On a Ryzen 9 7900X with 4 cores the
 # frame on the sky islands was about 5% shorter.
 # host_checkpoint = 1
+# With async_preempt on, microseconds a waiting thread spins for a virtual core before it first interrupts the owner,
+# then interrupts it at most every millisecond: 10 to 1000, default 250. A shorter wait hands a busy core over sooner
+# in a scene whose waits outlast it, at the cost of more switches between the two threads; async_preempt = 0 turns
+# the interrupt off.
+# ap_first_us = 250
 # Replay NVN submissions on their own thread, at most one frame behind the game, 0 or 1. Default: off. Helps where the
 # game waits for the GPU; adds up to a frame of latency.
 # replay_async = 0
+# With replay_async on, queue an nvnMemoryPoolFinalize teardown in the replay queue instead of draining the queue first, 0 or 1.
+# Default: 1. 0 drains as before. No effect while replay_async is 0. Read at start.
+# replay_queue_pool_fini = 1
+# With replay_async on, queue an nvnTextureWriteTexels image write in the replay queue instead of draining the queue first,
+# 0 or 1. Default: 1. 0 drains as before. No effect while replay_async is 0. Read at start.
+# replay_queue_write_texels = 1
 # Record each large submission in chunks on this many threads (0 to 16; 0 = one thread, the default). The chunks go to
 # the GPU in order. In the town at 4K on an RTX 5070, 4 cut the replay from 8.2 to 4.5 ms a frame (71 to 79 fps); more
 # threads add little. Needs 8 or more logical processors to help. Contact shadows and DLSS (dlaa = 1) run in chunks too.
@@ -313,7 +324,7 @@
 # grass_range = 100
 # Steady detail under load: 1 skips the game's setup for lowering model and texture detail when the frame rate drops,
 # as the emulator mod "Disable LOD Quality Reduction" does (set steady); 0 (the default) leaves it. Leave it off on weak
-# PCs, where that drop keeps the frame rate up. Game versions 1.2.1 and 1.4.3. Read at start.
+# PCs, where that drop keeps the frame rate up. Game versions 1.1.0, 1.2.1 and 1.4.3. Read at start.
 # lod_steady = 0
 # Screen-space contact shadows, strength in percent (0 = off): after the game lights its scene, each pixel traces a
 # short way toward the sun through the depth buffer and darkens where something close blocks it, adding the small
@@ -496,7 +507,7 @@
 # lstick_deadzone = 8
 # rstick_deadzone = 8
 # Mouse camera mode: direct (default) or stick. Direct turns the camera by the raw mouse motion, the same on both axes,
-# with no stick dead zone or response curve (games 1.4.3 and 1.2.1; 1.1.0 uses stick emulation). Stick makes the
+# with no stick dead zone or response curve. Stick makes the
 # mouse a right stick. Neither changes the gamepad. The Controls tab changes this while the game runs.
 # mouse_mode = direct
 # The mouse in the game's menus, 1.4.3 only (title, inventory, System tab, Options, shops, dialogue choices): while a
@@ -650,6 +661,10 @@
 # cheat_0123abcd = 1
 
 [diagnostics]
+# The console window with the log, as before the loading window. 0: a game run shows the loading window (a panel with
+# the start-up stage, its progress and the time left; Details shows the log) and closes the console Windows opened for
+# it. 1: the console stays and no loading window opens. Read at start. Default: 0.
+# console = 0
 # Extra lines in the log, comma separated: svc, host, ipc, fs, gfx, perf, sched, audio, present or all. The menu's
 # Performance log sets perf (frame timings). Default: none.
 # trace = perf

@@ -10,6 +10,7 @@
 
 #include "fs.h"
 #include "host.h"
+#include "input.h"
 #include "kernel.h"
 #include "vk.h"
 #include "platform/platform.h"
@@ -232,9 +233,11 @@ static void svc_body(Cpu *c, uint32_t imm, uint64_t pc) {
                    // profile saved, logs flushed, exit code 0
         char at[160];
         rt_log("guest ExitProcess at %s; exiting", ldr_describe(pc, at, sizeof at));
+        fs_failed_summary();
         fs_save_flush();
         vk_pipeline_save();
         playtime_save();
+        input_record_save();
         prof_write();
         fflush(NULL);
         if (svc_test_exit_hook) return svc_test_exit_hook(0);

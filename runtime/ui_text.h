@@ -11,7 +11,7 @@ typedef enum {
     UI_SWKBD_CANCEL,
     UI_SWKBD_PAD_HINT,       // how a controller answers
     UI_SWKBD_SDL_KEYS_HINT,  // the SDL window's key line; English only: its debug font draws ASCII (swkbd_sdl.c)
-    UI_SWKBD_SDL_PAD_HINT1,  // the SDL window's controller lines, the letter grid's buttons
+    UI_SWKBD_SDL_PAD_HINT1,  // the SDL window's controller lines, formats over the pad's button labels (swkbd_sdl.c draw)
     UI_SWKBD_SDL_PAD_HINT2,
 
     // Menu: window, tabs, bottom row. UI_MENU_FIRST..UI_MENU_LAST_ID carry English, Russian, Brazilian Portuguese,
@@ -312,7 +312,13 @@ typedef enum {
     UI_MENU_PERF_WINDOW, UI_MENU_PERF_WINDOW_DESC,
     UI_MENU_INPUT_WINDOW, UI_MENU_INPUT_WINDOW_DESC, UI_INPUT_TITLE, UI_INPUT_NO_PAD,
     UI_INPUT_MAPPING, UI_INPUT_STICK_LEGEND, UI_INPUT_GYRO, UI_INPUT_UNKNOWN, UI_INPUT_DISABLED, UI_INPUT_LABELS,
-    UI_MENU_LAST_ID = UI_INPUT_LABELS,
+    // The loading window (loadwin_win.c): its stages, the failure, the counts and times under the bar ("%s of %s"
+    // with grouped numbers, "%d" seconds or minutes, "%d:%02d" elapsed), its buttons and the digit group separator
+    UI_LW_STAGE_START, UI_LW_STAGE_GPU, UI_LW_STAGE_FILES, UI_LW_STAGE_SHADERS, UI_LW_STAGE_PIPELINES, UI_LW_STAGE_GAME,
+    UI_LW_FAILED, UI_LW_FAILED_HINT, UI_LW_VERSION /* "v%s, game %s" */, UI_LW_COUNT, UI_LW_LEFT_ITEMS,
+    UI_LW_LEFT_SEC, UI_LW_LEFT_MIN, UI_LW_LEFT_FEW, UI_LW_ALSO, UI_LW_GAME_SEC, UI_LW_GAME_MIN, UI_LW_GAME_SOON,
+    UI_LW_ELAPSED, UI_LW_DETAILS, UI_LW_HIDE, UI_LW_COPY, UI_LW_COPIED, UI_LW_CLOSE, UI_LW_THOUSANDS,
+    UI_MENU_LAST_ID = UI_LW_THOUSANDS,
     UI_TEXT_COUNT
 } UiTextId;
 

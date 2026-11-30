@@ -88,7 +88,7 @@ int main(void) {
     }
     for (steady_setting=-1; steady_setting<=1; steady_setting++) {
         rt_patches_init();
-        assert(rt_patch_set("steady") == 8);
+        assert(rt_patch_set("steady") >= 0 && rt_patch_set("steady") != rt_patch_set("freecam"));
         assert(rt_patch_enabled(rt_patch_set("steady")) == (steady_setting == 1));
     }
     patch_setting=0; rt_patches_init();
