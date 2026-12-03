@@ -10065,7 +10065,7 @@ static const char *resolve_menu_lang(void) {
     return "en";
 }
 
-const char *menu_text(UiTextId id) {
+const char *menu_text_lang(void) {
     // Each drawing thread caches its own version and language, avoiding mixed publication through two independent atomics.
     static _Thread_local const char *lang = "en";
     static _Thread_local unsigned seen = ~0u;
@@ -10074,5 +10074,7 @@ const char *menu_text(UiTextId id) {
         lang = resolve_menu_lang();
         seen = v;
     }
-    return ui_text_in(lang, id);
+    return lang;
 }
+
+const char *menu_text(UiTextId id) { return ui_text_in(menu_text_lang(), id); }
