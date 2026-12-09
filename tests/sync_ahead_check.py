@@ -64,6 +64,15 @@ static int vk_mem_shadow_on(void) { return shadow; }
 static int vk_mem_mirror_on(void) { return mirror; }
 static uint64_t nvn_fence_last(void) { return last; }
 static void rt_log(const char *format, ...) { (void)format; }
+// runtime/host.h RT_KNOB_ON and rt_ab: 2 is the a/b mode, which this harness never enables.
+#define RT_KNOB_ON(mode) ((mode) == 2 ? 0 : (mode))
+static int rt_ab(void) { return 0; }
+static void plat_pause(void) { }   // runtime/platform/platform.h spin hint
+static int rt_knob(const char *name, const char *def) { (void)name; return atoi(def); }
+static const char *cfg_get(const char *name) { (void)name; return NULL; }
+static uint64_t fake_ns;
+// The injection spin (nvn_api_core.c inj_spin) needs a clock that moves; the test never enters it.
+static uint64_t kern_now_ns(void) { return fake_ns += 1000; }
 // The patch table: set qstamp exists on 1.4.3 only and starts as TOTK_SYNC_AHEAD says (runtime/patches.c).
 static int qstamp_on;
 static int rt_patch_set(const char *name) { return !strcmp(name, "qstamp") && rt_game_version == 143 ? 20 : -1; }

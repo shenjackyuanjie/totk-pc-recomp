@@ -54,9 +54,10 @@ class ProfReportTest(unittest.TestCase):
         run = subprocess.run([sys.executable, str(ROOT / 'tools' / 'prof_report.py'),
                               str(profile), str(self.map)], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertIn('60.00%         6  sample_add(int)', run.stdout)
-        self.assertIn('40.00%         4  sample_pair(int, int)', run.stdout)
-        self.assertIn('100.00%        10  sample_pair(int, int)', run.stdout)
+        # The columns widened when the profiler began writing every sample per thread; match value and symbol, not padding.
+        self.assertRegex(run.stdout, r'60\.00%\s+6  sample_add\(int\)')
+        self.assertRegex(run.stdout, r'40\.00%\s+4  sample_pair\(int, int\)')
+        self.assertRegex(run.stdout, r'100\.00%\s+10  sample_pair\(int, int\)')
         self.assertNotIn('runtime_helper', run.stdout)
 
 

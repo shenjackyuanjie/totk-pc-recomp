@@ -23,7 +23,7 @@ static int owner_wiring(const char *gfx_path, const char *menu_path) {
     char *gfx=source(gfx_path), *menu=source(menu_path);
     int failed=0;
     if(!gfx || !menu) { free(gfx); free(menu); return 1; }
-    char *present=strstr(gfx,"static void present_image(");
+    char *present=strstr(gfx,"static int present_image(");
     char *lock=present?strstr(present,"plat_rmutex_lock(&g_pl);"):NULL;
     char *update=lock?strstr(lock,"menu_perf_update(c->phys);"):NULL;
     char *skip=present?strstr(present,"goto out;"):NULL;
