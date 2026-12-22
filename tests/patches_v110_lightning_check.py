@@ -199,7 +199,8 @@ def main():
     sets = {name: (env, default) for name, env, default in table.sets}
     assert sets['lightning'] == ('TOTK_LIGHTNING_FIX', 1)
     names = [name for name, _, _ in table.sets]
-    assert names.index('gears') < names.index('lightning') and names[-1] == 'lightning'
+    # The table's 1.1.0 local group zstd is appended after lightning, so lightning is no longer last.
+    assert names.index('gears') < names.index('lightning') < names.index('zstd') and names[-1] == 'zstd'
     table_check(table, mods)
     if args.exefs:
         local_check(args.exefs, table, mods)

@@ -146,11 +146,10 @@ def main():
         ('main', 0x7000000000, 0x472d000), ('subsdk0', 0x7004800000, 0x400000),
         ('sdk', 0x7004c00000, 0x800000)]
     table = patches.load(ROOT / 'recomp' / 'patches-v110.txt', mods)
-    # The local additions are appended after the upstream sets, freecam then the 1.1.0 lightning port, so the
-    # earlier set indices stay as upstream left them.
+    # The integration branch also appends native Zstandard after the upstream lightning port.
     names = [name for name, _, _ in table.sets]
-    assert names[-2] == 'freecam' and names[-1] == 'lightning'
-    assert table.sets[-2] == ('freecam', 'TOTK_FREECAM_PATCH', 0)
+    assert names[-3:] == ['freecam', 'lightning', 'zstd']
+    assert table.sets[-3] == ('freecam', 'TOTK_FREECAM_PATCH', 0)
     assert sum(map(len, table.spins.values())) == 889
     branch = table.for_module('main', mods[0][1])[mods[0][1] + SITE][0][1][0]
     call = Lifter(mods[0][1], 'c').lift(branch, mods[0][1] + SITE)
