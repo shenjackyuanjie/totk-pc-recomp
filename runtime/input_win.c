@@ -265,10 +265,21 @@ int ikb_foreground(void) {
     return w && w == GetForegroundWindow();
 }
 
+// Windows of our own do not count: the text entry (swkbd_win.c) takes the focus from the game window and reads the
+// gamepad itself. No window in front (while the focus moves) is not another program either.
+int ikb_other_program(void) {
+    HWND w = GetForegroundWindow();
+    DWORD pid = 0;
+    if (w) GetWindowThreadProcessId(w, &pid);
+    return pid && pid != GetCurrentProcessId();
+}
+
 int ikb_down(int key) {
     int vk = key_vk(key);
     return vk && key_down(vk);
 }
+
+int ikb_sample(int key, int taps) { (void)taps; return ikb_down(key); }
 
 int ikb_escape(void) { return key_down(VK_ESCAPE); }
 
