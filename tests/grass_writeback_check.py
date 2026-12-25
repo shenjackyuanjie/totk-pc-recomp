@@ -257,7 +257,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cc", default=shutil.which("clang") or r"C:\msys64\ucrt64\bin\clang.exe")
     args = parser.parse_args()
-    source = (ROOT / "runtime/vk_texture.c").read_text()
+    source = (ROOT / "runtime/vk_texture.c").read_text(encoding="utf-8")
 
     def section(start, end):
         i = source.index(start)
@@ -272,7 +272,7 @@ def main():
         section("#define ONEOFF_N ", "// The image is the newest"),
         section("static void write_previous_grass(", "// -----"),
     ])
-    resolution = (ROOT / "runtime/resolution.c").read_text()
+    resolution = (ROOT / "runtime/resolution.c").read_text(encoding="utf-8")
     resolution = resolution[resolution.index("uint32_t res_grass_cut_px("):resolution.index("void res_init(")]
     (ROOT / "build").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="grass-writeback-", dir=ROOT / "build") as directory:
