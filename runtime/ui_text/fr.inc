@@ -1,6 +1,16 @@
 // French UI strings included into text_fr[] in runtime/ui_text.c.
     [UI_MENU_PERF_WINDOW] = "Fenêtre de performances",
     [UI_MENU_PERF_WINDOW_DESC] = "Affiche les statistiques de performances complètes dans une fenêtre séparée. L'échantillonnage complet active les requêtes d'horodatage GPU existantes.",
+    [UI_MENU_INPUT_WINDOW] = "Entrées de la manette",
+    [UI_MENU_INPUT_WINDOW_DESC] = "Affiche une fenêtre séparée pour les entrées de la manette.",
+    [UI_INPUT_TITLE] = "Entrées de la manette",
+    [UI_INPUT_NO_PAD] = "Aucune manette connectée",
+    [UI_INPUT_MAPPING] = "Actions mappées : %s",
+    [UI_INPUT_STICK_LEGEND] = "Point : valeur brute / croix : stick après zone morte",
+    [UI_INPUT_GYRO] = "Gyroscope (rad/s)",
+    [UI_INPUT_UNKNOWN] = "Inconnu / indisponible",
+    [UI_INPUT_DISABLED] = "Désactivé",
+    [UI_INPUT_LABELS] = "S/E/O/N physiques : %s",
     SWKBD("Saisie de texte", "Entrez un nom", "Cheval", "OK", "Annuler", "Manette : A = OK, B = Annuler"),
 
     [UI_MENU_TITLE] = "Paramètres",

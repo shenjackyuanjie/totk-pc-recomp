@@ -1,6 +1,16 @@
 // Spanish UI strings included into text_es[] in runtime/ui_text.c.
     [UI_MENU_PERF_WINDOW] = "Ventana de rendimiento",
     [UI_MENU_PERF_WINDOW_DESC] = "Muestra las estadísticas completas de rendimiento en una ventana aparte. El muestreo completo activa las consultas de marca de tiempo de la GPU que ya existen.",
+    [UI_MENU_INPUT_WINDOW] = "Entrada del mando",
+    [UI_MENU_INPUT_WINDOW_DESC] = "Muestra una ventana aparte con la entrada del mando.",
+    [UI_INPUT_TITLE] = "Entrada del mando",
+    [UI_INPUT_NO_PAD] = "No hay mando conectado",
+    [UI_INPUT_MAPPING] = "Acciones asignadas: %s",
+    [UI_INPUT_STICK_LEGEND] = "Punto: valor bruto / cruz: stick tras la zona muerta",
+    [UI_INPUT_GYRO] = "Giroscopio (rad/s)",
+    [UI_INPUT_UNKNOWN] = "Desconocido / no disponible",
+    [UI_INPUT_DISABLED] = "Desactivado",
+    [UI_INPUT_LABELS] = "S/E/O/N físicos: %s",
     SWKBD("Introducir texto", "Introduce un nombre", "Caballo", "Aceptar", "Cancelar", "Mando: A = Aceptar, B = Cancelar"),
 
     [UI_MENU_TITLE] = "Ajustes",

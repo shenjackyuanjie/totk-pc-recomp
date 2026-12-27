@@ -1,6 +1,16 @@
 // Japanese UI strings included into text_ja[] in runtime/ui_text.c.
     [UI_MENU_PERF_WINDOW] = "パフォーマンスウィンドウ",
     [UI_MENU_PERF_WINDOW_DESC] = "完全なパフォーマンス統計を別ウィンドウに表示します。完全な計測では、既存の GPU タイムスタンプ クエリが有効になります。",
+    [UI_MENU_INPUT_WINDOW] = "コントローラー入力",
+    [UI_MENU_INPUT_WINDOW_DESC] = "コントローラー入力のウィンドウを別に表示します。",
+    [UI_INPUT_TITLE] = "コントローラー入力",
+    [UI_INPUT_NO_PAD] = "コントローラーが接続されていません",
+    [UI_INPUT_MAPPING] = "割り当て済みの操作: %s",
+    [UI_INPUT_STICK_LEGEND] = "点: 生の値 / 十字: デッドゾーン後のスティック",
+    [UI_INPUT_GYRO] = "ジャイロ (rad/s)",
+    [UI_INPUT_UNKNOWN] = "不明 / 利用不可",
+    [UI_INPUT_DISABLED] = "無効",
+    [UI_INPUT_LABELS] = "物理的な南/東/西/北: %s",
     SWKBD("文字入力", "名前を入力してください", "ウマ", "OK", "キャンセル", "コントローラー: A = OK、B = キャンセル"),
 
     [UI_MENU_TITLE] = "設定",

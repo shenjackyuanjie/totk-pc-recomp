@@ -1,6 +1,16 @@
 // Italian UI strings included into text_it[] in runtime/ui_text.c.
     [UI_MENU_PERF_WINDOW] = "Finestra prestazioni",
     [UI_MENU_PERF_WINDOW_DESC] = "Mostra le statistiche complete delle prestazioni in una finestra separata. Il campionamento completo attiva le query di timestamp della GPU esistenti.",
+    [UI_MENU_INPUT_WINDOW] = "Input del controller",
+    [UI_MENU_INPUT_WINDOW_DESC] = "Mostra una finestra separata con l'input del controller.",
+    [UI_INPUT_TITLE] = "Input del controller",
+    [UI_INPUT_NO_PAD] = "Nessun controller collegato",
+    [UI_INPUT_MAPPING] = "Azioni assegnate: %s",
+    [UI_INPUT_STICK_LEGEND] = "Punto: valore grezzo / croce: levetta dopo la zona morta",
+    [UI_INPUT_GYRO] = "Giroscopio (rad/s)",
+    [UI_INPUT_UNKNOWN] = "Sconosciuto / non disponibile",
+    [UI_INPUT_DISABLED] = "Disattivato",
+    [UI_INPUT_LABELS] = "S/E/O/N fisici: %s",
     SWKBD("Inserimento testo", "Inserisci un nome", "Cavallo", "OK", "Annulla", "Controller: A = OK, B = Annulla"),
 
     [UI_MENU_TITLE] = "Impostazioni",

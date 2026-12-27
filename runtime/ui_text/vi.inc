@@ -1,6 +1,16 @@
 // Vietnamese UI strings included into text_vi[] in runtime/ui_text.c.
     [UI_MENU_PERF_WINDOW] = "Cửa sổ hiệu năng",
     [UI_MENU_PERF_WINDOW_DESC] = "Hiện toàn bộ thống kê hiệu năng trong một cửa sổ riêng. Lấy mẫu đầy đủ sẽ bật các truy vấn dấu thời gian GPU sẵn có.",
+    [UI_MENU_INPUT_WINDOW] = "Nhập từ tay cầm",
+    [UI_MENU_INPUT_WINDOW_DESC] = "Hiện cửa sổ nhập từ tay cầm riêng.",
+    [UI_INPUT_TITLE] = "Nhập từ tay cầm",
+    [UI_INPUT_NO_PAD] = "Chưa kết nối tay cầm",
+    [UI_INPUT_MAPPING] = "Hành động đã gán: %s",
+    [UI_INPUT_STICK_LEGEND] = "Chấm: giá trị thô / chữ thập: cần sau vùng chết",
+    [UI_INPUT_GYRO] = "Con quay (rad/s)",
+    [UI_INPUT_UNKNOWN] = "Không rõ / không khả dụng",
+    [UI_INPUT_DISABLED] = "Đã tắt",
+    [UI_INPUT_LABELS] = "Nút thực tế nam/đông/tây/bắc: %s",
     SWKBD("Nhập văn bản", "Nhập một cái tên", "Ngựa", "OK", "Hủy", "Tay cầm: A = OK, B = Hủy"),
 
     [UI_MENU_TITLE] = "Cài đặt",

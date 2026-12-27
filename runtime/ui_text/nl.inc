@@ -1,6 +1,16 @@
 // Dutch UI strings included into text_nl[] in runtime/ui_text.c.
     [UI_MENU_PERF_WINDOW] = "Prestatievenster",
     [UI_MENU_PERF_WINDOW_DESC] = "Toont de volledige prestatiesstatistieken in een apart venster. Volledige meting schakelt de bestaande GPU-tijdstempelquery's in.",
+    [UI_MENU_INPUT_WINDOW] = "Controller-invoer",
+    [UI_MENU_INPUT_WINDOW_DESC] = "Toont een apart venster met de controller-invoer.",
+    [UI_INPUT_TITLE] = "Controller-invoer",
+    [UI_INPUT_NO_PAD] = "Geen controller aangesloten",
+    [UI_INPUT_MAPPING] = "Toegewezen acties: %s",
+    [UI_INPUT_STICK_LEGEND] = "Stip: ruwe waarde / kruis: stick na de dode zone",
+    [UI_INPUT_GYRO] = "Gyro (rad/s)",
+    [UI_INPUT_UNKNOWN] = "Onbekend / niet beschikbaar",
+    [UI_INPUT_DISABLED] = "Uitgeschakeld",
+    [UI_INPUT_LABELS] = "Fysieke Z/O/W/N: %s",
     SWKBD("Tekstinvoer", "Voer een naam in", "Paard", "OK", "Annuleren", "Controller: A = OK, B = Annuleren"),
 
     [UI_MENU_TITLE] = "Instellingen",

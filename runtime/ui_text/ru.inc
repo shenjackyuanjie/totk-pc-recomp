@@ -1,6 +1,16 @@
 // Russian UI strings included into text_ru[] in runtime/ui_text.c.
     [UI_MENU_PERF_WINDOW] = "Окно производительности",
     [UI_MENU_PERF_WINDOW_DESC] = "Показывать полную статистику в отдельном окне. Полный сбор включает существующие запросы времени GPU.",
+    [UI_MENU_INPUT_WINDOW] = "Ввод с контроллера",
+    [UI_MENU_INPUT_WINDOW_DESC] = "Показывать ввод контроллера в отдельном окне.",
+    [UI_INPUT_TITLE] = "Ввод с контроллера",
+    [UI_INPUT_NO_PAD] = "Контроллер не подключён",
+    [UI_INPUT_MAPPING] = "Действия после привязок: %s",
+    [UI_INPUT_STICK_LEGEND] = "Точка: исходное / крест: после мёртвой зоны",
+    [UI_INPUT_GYRO] = "Гироскоп (рад/с)",
+    [UI_INPUT_UNKNOWN] = "Неизвестно / недоступно",
+    [UI_INPUT_DISABLED] = "Отключено",
+    [UI_INPUT_LABELS] = "Физические S/E/W/N: %s",
     SWKBD("Ввод текста", "Введите имя", "Лошадь", "ОК", "Отмена", "Контроллер: A — ОК, B — отмена"),
 
     [UI_MENU_TITLE] = "Настройки",

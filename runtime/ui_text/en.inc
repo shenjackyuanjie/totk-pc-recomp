@@ -1,6 +1,16 @@
 // English UI strings included into text_en[] in runtime/ui_text.c.
     [UI_MENU_PERF_WINDOW] = "Performance window",
     [UI_MENU_PERF_WINDOW_DESC] = "Show full performance statistics in a separate window. Full sampling enables the existing GPU timestamp queries.",
+    [UI_MENU_INPUT_WINDOW] = "Controller input",
+    [UI_MENU_INPUT_WINDOW_DESC] = "Show a separate controller input window.",
+    [UI_INPUT_TITLE] = "Controller input",
+    [UI_INPUT_NO_PAD] = "No controller connected",
+    [UI_INPUT_MAPPING] = "Mapped actions: %s",
+    [UI_INPUT_STICK_LEGEND] = "Dot: raw / cross: pad after dead zone",
+    [UI_INPUT_GYRO] = "Gyro (rad/s)",
+    [UI_INPUT_UNKNOWN] = "Unknown / unavailable",
+    [UI_INPUT_DISABLED] = "Disabled",
+    [UI_INPUT_LABELS] = "Physical S/E/W/N: %s",
     SWKBD("Text entry", "Enter a name", "Horse", "OK", "Cancel", "Controller: A = OK, B = Cancel"),
     // The SDL text entry draws with SDL's ASCII debug font, so these three exist in English only (the other rows fall
     // back to it).

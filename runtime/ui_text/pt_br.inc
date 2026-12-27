@@ -1,6 +1,16 @@
 // Portuguese (Brazil) UI strings included into text_pt_br[] in runtime/ui_text.c.
     [UI_MENU_PERF_WINDOW] = "Janela de desempenho",
     [UI_MENU_PERF_WINDOW_DESC] = "Mostrar as estatísticas completas em uma janela separada. A coleta completa ativa as consultas de tempo da GPU existentes.",
+    [UI_MENU_INPUT_WINDOW] = "Entrada do controle",
+    [UI_MENU_INPUT_WINDOW_DESC] = "Mostrar a entrada do controle em uma janela separada.",
+    [UI_INPUT_TITLE] = "Entrada do controle",
+    [UI_INPUT_NO_PAD] = "Nenhum controle conectado",
+    [UI_INPUT_MAPPING] = "Ações mapeadas: %s",
+    [UI_INPUT_STICK_LEGEND] = "Ponto: bruto / cruz: após zona morta",
+    [UI_INPUT_GYRO] = "Giroscópio (rad/s)",
+    [UI_INPUT_UNKNOWN] = "Desconhecido / indisponível",
+    [UI_INPUT_DISABLED] = "Desativado",
+    [UI_INPUT_LABELS] = "Físicos S/E/W/N: %s",
     SWKBD("Inserir texto", "Insira um nome", "Cavalo", "OK", "Cancelar", "Controle: A = OK, B = Cancelar"),
 
     [UI_MENU_TITLE] = "Configurações",

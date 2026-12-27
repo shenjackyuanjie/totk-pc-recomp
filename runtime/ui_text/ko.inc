@@ -1,6 +1,16 @@
 // Korean UI strings included into text_ko[] in runtime/ui_text.c.
     [UI_MENU_PERF_WINDOW] = "성능 창",
     [UI_MENU_PERF_WINDOW_DESC] = "전체 성능 통계를 별도 창에 표시합니다. 전체 샘플링은 기존 GPU 타임스탬프 쿼리를 사용합니다.",
+    [UI_MENU_INPUT_WINDOW] = "컨트롤러 입력",
+    [UI_MENU_INPUT_WINDOW_DESC] = "컨트롤러 입력을 별도 창에 표시합니다.",
+    [UI_INPUT_TITLE] = "컨트롤러 입력",
+    [UI_INPUT_NO_PAD] = "컨트롤러가 연결되지 않았습니다",
+    [UI_INPUT_MAPPING] = "할당된 동작: %s",
+    [UI_INPUT_STICK_LEGEND] = "점: 원시 값 / 십자: 데드존 적용 후 스틱",
+    [UI_INPUT_GYRO] = "자이로 (rad/s)",
+    [UI_INPUT_UNKNOWN] = "알 수 없음 / 사용 불가",
+    [UI_INPUT_DISABLED] = "사용 안 함",
+    [UI_INPUT_LABELS] = "물리적 남/동/서/북: %s",
     SWKBD("문자 입력", "이름을 입력하세요", "말", "확인", "취소", "컨트롤러: A 확인, B 취소"),
 
     [UI_MENU_TITLE] = "설정",
