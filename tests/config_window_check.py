@@ -10,6 +10,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import time
 
 
 def main():
@@ -34,6 +35,16 @@ def main():
         if 'fullscreen = 1' not in saved.splitlines() or 'menu_lang = ru' not in saved.splitlines():
             raise SystemExit('The settings window did not persist the change and preserve the menu language')
         print('Config window closed and saved settings')
+        # Windows can still hold the image section briefly after the process signals exit.
+        if os.name == 'nt':
+            for attempt in range(41):
+                try:
+                    exe.unlink(missing_ok=True)
+                    break
+                except PermissionError:
+                    if attempt == 40:
+                        raise
+                    time.sleep(0.05)
 
 
 if __name__ == '__main__':

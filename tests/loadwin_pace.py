@@ -37,7 +37,8 @@ def main():
     work = ROOT / 'build' / 'test' / 'loadwin'
     work.mkdir(parents=True, exist_ok=True)
     exe = work / 'loadwin_pace.exe'
-    subprocess.check_call([cc, '-O1', '-Wall', '-Wextra', '-Werror', '-I', str(ROOT / 'runtime'),
+    # GetDpiForSystem/GetDpiForWindow are Win10 API (0x0A00); the headers declare them only at that level.
+    subprocess.check_call([cc, '-O1', '-Wall', '-Wextra', '-Werror', '-D_WIN32_WINNT=0x0A00', '-I', str(ROOT / 'runtime'),
                            str(ROOT / 'tests' / 'loadwin_pace.c'), str(ROOT / 'runtime' / 'ui_text.c'), '-o', str(exe),
                            '-lgdi32', '-luser32', '-ldwmapi'], env=env)
     if args.csv:

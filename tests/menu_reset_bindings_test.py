@@ -39,14 +39,15 @@ def main():
         first = binds.index("void binds_setting_keys(")
         helper = re.search(r"#define BINDS_KEY_LEN \d+\n", header)[0] + binds[first:binds.index("\n}\n", first) + 3] + "\n"
     (out / "menu_reset_body.h").write_text(helper + body + "\n", encoding="utf-8")
-    executable = out / "menu_reset_bindings_test.exe"
-    subprocess.run([
-        args.cc, "-std=gnu11", "-Wall", "-Wextra", "-Werror",
-        "-I", str(source / "runtime"), "-I", str(out),
-        str(Path(__file__).with_suffix(".c")), str(source / "runtime/cfg.c"),
-        str(source / "runtime/input_map.c"), "-lm", "-o", str(executable),
-    ], check=True)
-    subprocess.run([str(executable)], cwd=out, check=True)
+    for version in (110, 143):
+        executable = out / f"menu_reset_bindings_test_{version}.exe"
+        subprocess.run([
+            args.cc, f"-DTEST_VERSION={version}", "-std=gnu11", "-Wall", "-Wextra", "-Werror",
+            "-I", str(source / "runtime"), "-I", str(out),
+            str(Path(__file__).with_suffix(".c")), str(source / "runtime/cfg.c"),
+            str(source / "runtime/input_map.c"), "-lm", "-o", str(executable),
+        ], check=True)
+        subprocess.run([str(executable)], cwd=out, check=True)
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@
 // Linux needs SDL3 headers on the compiler include path; unused SDL functions are discarded, not linked.
 // clang -O2 -ffunction-sections -fdata-sections -Wall -Werror -I runtime tests/platform_ui_language_probe.c runtime/platform/linux.c runtime/platform/common.c -Wl,--gc-sections -lpthread -ldl -o build/test/platform_ui_language_probe
 // Windows uses only the system libraries (PowerShell: quote '-Wl,--gc-sections'):
-// clang -O2 -ffunction-sections -fdata-sections -Wall -D_WIN32_WINNT=0x0A00 -I runtime tests/platform_ui_language_probe.c runtime/platform/win32.c runtime/platform/common.c -Wl,--gc-sections -luser32 -lbcrypt -ldwmapi -lgdi32 -lpsapi -lshell32 -lole32 -luuid -lwinmm -o build/test/platform_ui_language_probe.exe
+// clang -O2 -ffunction-sections -fdata-sections -Wall -D_WIN32_WINNT=0x0A00 -I runtime tests/platform_ui_language_probe.c runtime/platform/win32.c runtime/platform/common.c -Wl,--gc-sections -luser32 -lbcrypt -lws2_32 -loleaut32 -ldwmapi -lgdi32 -lpsapi -lshell32 -lole32 -luuid -lwinmm -o build/test/platform_ui_language_probe.exe
 // Run the resulting build/test/platform_ui_language_probe[.exe]. Nonzero means any creation/join/value check failed.
 #include <stdio.h>
 #include <string.h>

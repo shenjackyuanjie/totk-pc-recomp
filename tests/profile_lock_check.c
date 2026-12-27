@@ -11,6 +11,9 @@
 #include "platform/linux.c"
 #endif
 #include "save_startup.c"
+// The local platform/win32.c initializes its language cache through plat_once (platform/common.c),
+// which this single-file fixture does not link; the fixture has no concurrent first use.
+void plat_once(PlatOnce *o, void (*fn)(void *arg), void *arg) { (void)o; fn(arg); }
 void rt_log(const char *fmt, ...) { (void)fmt; }
 void rt_fatal(const char *fmt, ...) {
     va_list ap; va_start(ap, fmt); vfprintf(stderr, fmt, ap); va_end(ap); exit(76);

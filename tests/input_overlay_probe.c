@@ -15,7 +15,7 @@
  * $deps = "runtime/deps"
  * $out = "build/test/input"
  * New-Item -ItemType Directory -Force $out | Out-Null
- * clang -std=gnu11 -O1 -g -ffunction-sections -fdata-sections -D_WIN32_WINNT=0x0A00 -I runtime -I "$deps/include" -I "$deps/include/vma" tests/input_overlay_probe.c runtime/input_map.c runtime/sdl_init.c runtime/cfg.c runtime/platform/win32.c runtime/platform/common.c '-Wl,--gc-sections' -L "$deps/lib" -lSDL3 -lpsapi -lbcrypt -lole32 -lshell32 -luuid -lwinmm -o "$out/input_overlay_probe.exe"
+ * clang -std=gnu11 -O1 -g -ffunction-sections -fdata-sections -D_WIN32_WINNT=0x0A00 -I runtime -I "$deps/include" -I "$deps/include/vma" tests/input_overlay_probe.c runtime/input_map.c runtime/sdl_init.c runtime/cfg.c runtime/platform/win32.c runtime/platform/common.c '-Wl,--gc-sections' -L "$deps/lib" -lSDL3 -lpsapi -lbcrypt -lws2_32 -loleaut32 -lole32 -lshell32 -luuid -lwinmm -o "$out/input_overlay_probe.exe"
  * & "$out/input_overlay_probe.exe"
  */
 #include <assert.h>

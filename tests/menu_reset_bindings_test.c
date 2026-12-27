@@ -7,7 +7,7 @@
 #include "input_map.h"
 #include "platform/platform.h"
 
-const int rt_game_version = 143;
+const int rt_game_version = TEST_VERSION;
 static int failures, checks, saves;
 static void check(int ok, const char *name) {
     checks++;
