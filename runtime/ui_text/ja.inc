@@ -1,4 +1,6 @@
 // Japanese UI strings included into text_ja[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "パフォーマンスウィンドウ",
+    [UI_MENU_PERF_WINDOW_DESC] = "完全なパフォーマンス統計を別ウィンドウに表示します。完全な計測では、既存の GPU タイムスタンプ クエリが有効になります。",
     SWKBD("文字入力", "名前を入力してください", "ウマ", "OK", "キャンセル", "コントローラー: A = OK、B = キャンセル"),
 
     [UI_MENU_TITLE] = "設定",

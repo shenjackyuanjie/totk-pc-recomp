@@ -1,4 +1,6 @@
 // German UI strings included into text_de[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "Leistungsfenster",
+    [UI_MENU_PERF_WINDOW_DESC] = "Vollständige Leistungsstatistik in einem eigenen Fenster anzeigen. Die vollständige Erfassung aktiviert die vorhandenen GPU-Zeitstempel-Abfragen.",
     SWKBD("Texteingabe", "Gib einen Namen ein", "Pferd", "OK", "Abbrechen", "Controller: A = OK, B = Abbrechen"),
 
     [UI_MENU_TITLE] = "Einstellungen",

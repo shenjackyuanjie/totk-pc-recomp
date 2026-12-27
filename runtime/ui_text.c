@@ -8,7 +8,8 @@
 #include <string.h>
 
 #include "cfg.h"
-#include "ov.h"
+// The catalog needs only the language accessor, not the graphics and guest SIMD dependencies of ov.h.
+const char *ov_language(void);
 #include "platform/platform.h"
 #include "ui_text.h"
 
@@ -213,7 +214,7 @@ static const char *resolve_menu_lang(void) {
     const char *sys = plat_ui_language();
     const char *lang = v && *v ? ui_text_lang(v) : sys && *sys ? ui_text_lang(sys) : "en";
     if (ui_text_defined(lang, UI_MENU_TITLE)) return lang;
-    static char base[16];   // menu_text calls this on one thread at a time, on a cfg_version change
+    char base[16];   // Independent windows may resolve the language concurrently.
     size_t n = strcspn(lang, "-");
     if (n < sizeof base && lang[n]) {
         memcpy(base, lang, n), base[n] = 0;
@@ -225,14 +226,15 @@ static const char *resolve_menu_lang(void) {
 }
 
 const char *menu_text_lang(void) {
-    static _Atomic(const char *) lang = "en";
-    static _Atomic unsigned seen = ~0u;
+    // Each drawing thread caches its own version and language, avoiding mixed publication through two independent atomics.
+    static _Thread_local const char *lang = "en";
+    static _Thread_local unsigned seen = ~0u;
     unsigned v = cfg_version();
-    if (v != atomic_load_explicit(&seen, memory_order_relaxed)) {
-        atomic_store_explicit(&lang, resolve_menu_lang(), memory_order_relaxed);
-        atomic_store_explicit(&seen, v, memory_order_relaxed);
+    if (v != seen) {
+        lang = resolve_menu_lang();
+        seen = v;
     }
-    return atomic_load_explicit(&lang, memory_order_relaxed);
+    return lang;
 }
 
 const char *menu_text(UiTextId id) { return ui_text_in(menu_text_lang(), id); }

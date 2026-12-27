@@ -1,4 +1,6 @@
 // Korean UI strings included into text_ko[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "성능 창",
+    [UI_MENU_PERF_WINDOW_DESC] = "전체 성능 통계를 별도 창에 표시합니다. 전체 샘플링은 기존 GPU 타임스탬프 쿼리를 사용합니다.",
     SWKBD("문자 입력", "이름을 입력하세요", "말", "확인", "취소", "컨트롤러: A 확인, B 취소"),
 
     [UI_MENU_TITLE] = "설정",

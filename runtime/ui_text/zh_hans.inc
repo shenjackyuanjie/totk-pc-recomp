@@ -1,4 +1,6 @@
 // Simplified Chinese UI strings included into text_zh_hans[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "性能独立窗口",
+    [UI_MENU_PERF_WINDOW_DESC] = "在独立窗口显示完整性能统计。完整采样会启用现有的 GPU 时间戳查询。",
     SWKBD("文字输入", "请输入名字", "马儿", "确定", "取消", "手柄：A 确定，B 取消"),
 
     [UI_MENU_TITLE] = "设置",

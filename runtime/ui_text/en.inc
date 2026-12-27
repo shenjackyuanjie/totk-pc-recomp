@@ -1,4 +1,6 @@
 // English UI strings included into text_en[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "Performance window",
+    [UI_MENU_PERF_WINDOW_DESC] = "Show full performance statistics in a separate window. Full sampling enables the existing GPU timestamp queries.",
     SWKBD("Text entry", "Enter a name", "Horse", "OK", "Cancel", "Controller: A = OK, B = Cancel"),
     // The SDL text entry draws with SDL's ASCII debug font, so these three exist in English only (the other rows fall
     // back to it).

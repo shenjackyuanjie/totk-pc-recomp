@@ -1,4 +1,6 @@
 // Portuguese (Brazil) UI strings included into text_pt_br[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "Janela de desempenho",
+    [UI_MENU_PERF_WINDOW_DESC] = "Mostrar as estatísticas completas em uma janela separada. A coleta completa ativa as consultas de tempo da GPU existentes.",
     SWKBD("Inserir texto", "Insira um nome", "Cavalo", "OK", "Cancelar", "Controle: A = OK, B = Cancelar"),
 
     [UI_MENU_TITLE] = "Configurações",

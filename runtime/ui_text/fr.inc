@@ -1,4 +1,6 @@
 // French UI strings included into text_fr[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "Fenêtre de performances",
+    [UI_MENU_PERF_WINDOW_DESC] = "Affiche les statistiques de performances complètes dans une fenêtre séparée. L'échantillonnage complet active les requêtes d'horodatage GPU existantes.",
     SWKBD("Saisie de texte", "Entrez un nom", "Cheval", "OK", "Annuler", "Manette : A = OK, B = Annuler"),
 
     [UI_MENU_TITLE] = "Paramètres",

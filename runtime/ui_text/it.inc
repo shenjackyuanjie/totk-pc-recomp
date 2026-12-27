@@ -1,4 +1,6 @@
 // Italian UI strings included into text_it[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "Finestra prestazioni",
+    [UI_MENU_PERF_WINDOW_DESC] = "Mostra le statistiche complete delle prestazioni in una finestra separata. Il campionamento completo attiva le query di timestamp della GPU esistenti.",
     SWKBD("Inserimento testo", "Inserisci un nome", "Cavallo", "OK", "Annulla", "Controller: A = OK, B = Annulla"),
 
     [UI_MENU_TITLE] = "Impostazioni",

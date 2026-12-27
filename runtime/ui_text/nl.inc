@@ -1,4 +1,6 @@
 // Dutch UI strings included into text_nl[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "Prestatievenster",
+    [UI_MENU_PERF_WINDOW_DESC] = "Toont de volledige prestatiesstatistieken in een apart venster. Volledige meting schakelt de bestaande GPU-tijdstempelquery's in.",
     SWKBD("Tekstinvoer", "Voer een naam in", "Paard", "OK", "Annuleren", "Controller: A = OK, B = Annuleren"),
 
     [UI_MENU_TITLE] = "Instellingen",

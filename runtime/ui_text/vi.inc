@@ -1,4 +1,6 @@
 // Vietnamese UI strings included into text_vi[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "Cửa sổ hiệu năng",
+    [UI_MENU_PERF_WINDOW_DESC] = "Hiện toàn bộ thống kê hiệu năng trong một cửa sổ riêng. Lấy mẫu đầy đủ sẽ bật các truy vấn dấu thời gian GPU sẵn có.",
     SWKBD("Nhập văn bản", "Nhập một cái tên", "Ngựa", "OK", "Hủy", "Tay cầm: A = OK, B = Hủy"),
 
     [UI_MENU_TITLE] = "Cài đặt",

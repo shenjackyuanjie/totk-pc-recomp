@@ -15,7 +15,7 @@ void res_sizes(unsigned out[2], unsigned scene[2]);
 }
 
 static const char *const kScreenKeys[] = {
-    "FULLSCREEN", "STARTUP_MONITOR", "WINDOW_SIZE", "VK_PRESENT", "GPU_INDEX", "PERF_OVERLAY", "ASPECT", "MOVIE_ASPECT",
+    "FULLSCREEN", "STARTUP_MONITOR", "WINDOW_SIZE", "VK_PRESENT", "GPU_INDEX", "PERF_OVERLAY", "PERF_WINDOW", "ASPECT", "MOVIE_ASPECT",
     "FPS_LIMIT", "FPS60", "FRAME_GEN", "FRAME_QUEUE", "REFLEX",
     "OUTPUT_RES", "HUD_WIDTH", "RENDER_SCALE", "DYNAMIC_RES", "SCENE_UPSCALER", "DLAA", "DLSS", "UPSCALER_FXAA",
     "FSR_SHARPNESS", "FSR3_CHAR_MASK", "DLSS_PRESET", "DLSS_CHAR_MASK", "DLSS_FIXED_EXPOSURE", "DLSS_LOD_BIAS",
@@ -332,6 +332,9 @@ void tab_screen_rows(float scale) {
     row_gpu();
     static const UiTextId perf[] = {UI_MENU_PERF_OFF, UI_MENU_PERF_FPS, UI_MENU_PERF_FULL};
     opt_choice("TOTK_PERF_OVERLAY", UI_MENU_PERF_OVERLAY, perf, 3, UI_MENU_PERF_OVERLAY_DESC);
+#ifdef _WIN32
+    opt_toggle("TOTK_PERF_WINDOW", UI_MENU_PERF_WINDOW, UI_MENU_PERF_WINDOW_DESC);
+#endif
     static const UiTextId aspect[] = {UI_MENU_ASPECT_FIT, UI_MENU_ASPECT_STRETCH};
     opt_choice("TOTK_ASPECT", UI_MENU_ASPECT, aspect, 2, UI_MENU_ASPECT_DESC);
     static const UiTextId movie_aspect[] = {UI_MENU_MOVIE_ASPECT_KEEP, UI_MENU_MOVIE_ASPECT_STRETCH};

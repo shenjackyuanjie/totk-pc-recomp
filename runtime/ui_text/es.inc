@@ -1,4 +1,6 @@
 // Spanish UI strings included into text_es[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "Ventana de rendimiento",
+    [UI_MENU_PERF_WINDOW_DESC] = "Muestra las estadísticas completas de rendimiento en una ventana aparte. El muestreo completo activa las consultas de marca de tiempo de la GPU que ya existen.",
     SWKBD("Introducir texto", "Introduce un nombre", "Caballo", "Aceptar", "Cancelar", "Mando: A = Aceptar, B = Cancelar"),
 
     [UI_MENU_TITLE] = "Ajustes",

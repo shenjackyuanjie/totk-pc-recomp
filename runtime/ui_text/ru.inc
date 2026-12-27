@@ -1,4 +1,6 @@
 // Russian UI strings included into text_ru[] in runtime/ui_text.c.
+    [UI_MENU_PERF_WINDOW] = "Окно производительности",
+    [UI_MENU_PERF_WINDOW_DESC] = "Показывать полную статистику в отдельном окне. Полный сбор включает существующие запросы времени GPU.",
     SWKBD("Ввод текста", "Введите имя", "Лошадь", "ОК", "Отмена", "Контроллер: A — ОК, B — отмена"),
 
     [UI_MENU_TITLE] = "Настройки",
