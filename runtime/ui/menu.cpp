@@ -50,6 +50,7 @@ extern "C" {
 #include "mods.h"
 #include "perfmon.h"
 #include "perf_panel.h"
+#include "input_panel.h"
 #include "platform/platform.h"
 #include "save_profiles.h"
 #include "ui/menu.h"
@@ -1833,6 +1834,7 @@ extern "C" int menu_overlay_frame(uint64_t frame, const MenuTarget *t, const cha
     if (g_perf_save.exchange(0)) cfg_save();
     if (!is_cfg) {
         menu_perf_update(t->phys);
+        input_panel_tick();
         perf_tick(plat_now_ns());
         amiibo_tick();
     }

@@ -184,6 +184,9 @@ static const SDL_GamepadButton pad_sdl[PAD_COUNT] = {
 #define PAD_GUIDE PAD_COUNT
 typedef struct { uint8_t pd[PAD_COUNT + 1]; int16_t axis[SDL_GAMEPAD_AXIS_COUNT]; } PadState;
 static PadState pad_now;
+// The panel consumes the published poll, never SDL handles or the fusion state. Under lock.
+static int panel_motion_available, panel_gyro_known;
+static float panel_gyro[3];
 static int pad_now_on;               // a gamepad is open and connected; under lock
 static int pad_pause;                // Windows with pad_background = 0 (sdl_start); gamepad thread only
 
@@ -725,6 +728,7 @@ static void pad_release(void) {
     sensor_pad = 0; sensor_ok = 0;
     motion_bias_reset(motion_global());
     plat_mutex_lock(&lock);
+    panel_motion_available = panel_gyro_known = 0;
     calib_pad_name[0] = 0;
     plat_mutex_unlock(&lock);
     plat_xchg32(&pad_layout_shown, -1);
@@ -737,9 +741,12 @@ static void pad_adopt(void) {
     pad_hidden = steam_hidden_n && steam_hidden_id(SDL_GetGamepadID(pad));
     pad_rumble = SDL_GetBooleanProperty(SDL_GetGamepadProperties(pad), SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN, false);
     plat_xchg32(&rumble_ready, pad_rumble);
+    int motion = SDL_GamepadHasSensor(pad, SDL_SENSOR_GYRO) && SDL_GamepadHasSensor(pad, SDL_SENSOR_ACCEL);
     int east_a = SDL_GetGamepadButtonLabel(pad, SDL_GAMEPAD_BUTTON_EAST) == SDL_GAMEPAD_BUTTON_LABEL_A;
     plat_mutex_lock(&lock);
     pad_east_a = east_a;
+    panel_motion_available = motion;
+    panel_gyro_known = 0;
     pad_layout = -1;
     plat_mutex_unlock(&lock);
     for (int i = 0; i < 4; i++) {
@@ -761,7 +768,6 @@ static void pad_adopt(void) {
     int f = pad_family_of((int)family_t, family_v, family_p, family_name);
     plat_xchg32(&pad_family_now, f);
     next_family_check = plat_now_ns() + 250000000ull;
-    int motion = SDL_GamepadHasSensor(pad, SDL_SENSOR_GYRO) && SDL_GamepadHasSensor(pad, SDL_SENSOR_ACCEL);
     uint16_t rv, rp;
     raw_ids(SDL_GetGamepadID(pad), &rv, &rp);
     rt_log("input: gamepad \"%s\" %04x:%04x%s (%s, %s, east button %s, family %d)", SDL_GetGamepadName(pad), rv, rp,
@@ -1673,6 +1679,41 @@ int input_pad_read(uint64_t *buttons, int32_t *lx, int32_t *ly) {
     return ok;
 }
 
+int input_overlay_state(InputOverlayState *s) {
+    if (!s) return 0;
+    memset(s, 0, sizeof *s);
+    s->layout = -1;
+    plat_mutex_lock(&lock);
+    if (!state) start();
+    if (state > 0) binds_refresh();
+    uint8_t pd[PAD_COUNT] = {0};
+    if (state == 1 && pad_physical(pd)) {
+        s->connected = 1;
+        s->layout = pad_layout_get();
+        s->buttons = input_map_pad_buttons(pd, s->layout);
+        for (int i = 0; i < 4; i++) s->labels[i] = input_pad_label(PAD_SOUTH + i);
+        static const SDL_GamepadAxis axes[4] = {SDL_GAMEPAD_AXIS_LEFTX, SDL_GAMEPAD_AXIS_LEFTY,
+                                               SDL_GAMEPAD_AXIS_RIGHTX, SDL_GAMEPAD_AXIS_RIGHTY};
+        for (int i = 0; i < 4; i++) {
+            int32_t v = pad_now.axis[axes[i]];
+            s->raw[i] = i & 1 ? -v : v;  // Invert in int32_t to preserve the +32768 endpoint.
+        }
+        for (int i = 0; i < 2; i++) {
+            float dead = stick_dead_get(i);
+            s->deadzone[i] = (int32_t)lroundf(dead * 100);
+            input_pad_stick(s->raw[2 * i], s->raw[2 * i + 1], dead, &s->out[2 * i]);
+            int v = pad_now.axis[i ? SDL_GAMEPAD_AXIS_RIGHT_TRIGGER : SDL_GAMEPAD_AXIS_LEFT_TRIGGER];
+            s->trigger[i] = v < 0 ? 0 : v;
+        }
+        s->motion_available = panel_motion_available;
+        s->motion_enabled = cfg_bool("TOTK_MOTION");
+        s->motion_known = panel_motion_available && s->motion_enabled && panel_gyro_known;
+        if (s->motion_known) memcpy(s->gyro, panel_gyro, sizeof s->gyro);
+    }
+    plat_mutex_unlock(&lock);
+    return s->connected;
+}
+
 uint16_t rumble_motor(float a, float curve, float strength) {
     if (!(a > 0) || !(strength > 0)) return 0;
     float v = powf(a > 1 ? 1 : a, curve) * strength * 65535.0f + 0.5f;
@@ -2009,6 +2050,11 @@ static void pad_main(void *arg) {
         plat_mutex_lock(&lock);
         pad_now = s;
         pad_now_on = on;
+        if (!on || !motion || paused) panel_gyro_known = 0;
+        else if (!(n & 1)) {
+            panel_gyro_known = have;
+            if (have) panel_gyro[0] = g[0], panel_gyro[1] = -g[2], panel_gyro[2] = g[1];
+        }
         motion = motion_want;
         plat_mutex_unlock(&lock);
         if (have && !paused && input_motion_enabled()) {
