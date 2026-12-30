@@ -8,7 +8,7 @@
 #include "cfg.h"
 #include "patches.h"
 static GuestFn registered;
-static int registrations, calls, patch_setting = -1;
+static int registrations, calls, patch_setting = -1, steady_setting = -1;
 static uint64_t now = 1000000000;
 const int rt_game_version = TEST_VERSION;
 void rt_register_host(uint64_t at, GuestFn fn) {
@@ -24,7 +24,8 @@ void plat_mutex_unlock(PlatMutex *m) { (void)m; }
 int mem_guest_readable(uint64_t at, uint64_t n) { return at != 0 && n <= 0x300; }
 int plat_mem_commit(uint64_t at, size_t n) { return at == RT_PATCH_PAGE && n == 4096; }
 const char *cfg_get(const char *key) {
-    int value = !strcmp(key, "TOTK_FREECAM_PATCH") ? patch_setting : -1;
+    int value = !strcmp(key, "TOTK_FREECAM_PATCH") ? patch_setting :
+                !strcmp(key, "TOTK_LOD_STEADY") ? steady_setting : -1;
     return value < 0 ? NULL : value ? "1" : "0";
 }
 const CfgMeta *cfg_meta(const char *key) {
@@ -84,6 +85,11 @@ int main(void) {
     for (patch_setting=-1; patch_setting<=1; patch_setting++) {
         rt_patches_init();
         assert(freecam_available() == (supported && patch_setting == 1));
+    }
+    for (steady_setting=-1; steady_setting<=1; steady_setting++) {
+        rt_patches_init();
+        assert(rt_patch_set("steady") >= 0 && rt_patch_set("steady") != rt_patch_set("freecam"));
+        assert(rt_patch_enabled(rt_patch_set("steady")) == (steady_setting == 1));
     }
     patch_setting=0; rt_patches_init();
     const double eye[3]={10,20,30}, target[3]={10,20,40};

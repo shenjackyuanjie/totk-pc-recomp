@@ -119,8 +119,9 @@ The test lifts both sets and runs them against Unicorn on and off, at 30, 60, 12
 ## Free camera
 
 The `freecam` set adds one site at main+0xcdb6cc to the existing hook in
+[runtime/freecam.c](../runtime/freecam.c).
 It is added as set 21, just ahead of the lightning set, so every set before it keeps its index.
-The runtime and Controls tab permit exactly 1.1.0 and 1.4.3; 1.2.1 and unknown versions remain unavailable.
+The runtime and Game tab permit exactly 1.1.0 and 1.4.3; 1.2.1 and unknown versions remain unavailable.
 `freecam_patch = 0` (the default) runs the original load with no host call. No new setting or camera algorithm is added.
 
 Local 1.1.0 main has build ID `d5ad6ac71ef53e3e52417c1b81dbc9b4142aa3b3`. Its EH bounds are
@@ -154,3 +155,31 @@ window hashes stored in the test (addresses/hashes only, no extracted instructio
 
 World camera selection, real controller/keyboard input suppression, mouse turning, load transitions and visual
 acceptance remain gameplay checks. No game was run for these instruction/host tests.
+
+## Load-dependent quality
+
+The existing `steady` set (index 9, `lod_steady = 0` by default) now has one site at main+0xcad324.
+It replaces `ldr w21, [x0, #8]` with `mov w21, #9`, as its 1.2.1 counterpart does. The function still reads
+the FSR/FXAA bytes at component +0x15c/+0x15d. The compare at +0xcad344 and `b.gt` at +0xcad34c
+then skip the list at +0x120 and its three virtual setters (+0xcad5b0/+0xcad5e0/+0xcad610) to the existing
+epilogue +0xcad64c. That path restores w21 through x21 at +0xcad654 before returning at +0xcad66c.
+No runtime or renderer path changes; disabling the set retains the original load.
+
+The complete EH-bounded window +0xcad2bc..+0xcad68c has SHA-256
+`a59eb2dfecdb409fdb56c1687a851e5afe51fed7214e343a51162f497467c3de`.
+[patches_v110_check.py](../tests/patches_v110_check.py) verifies it and the list/setter/epilogue anchors, and
+compares the site on/off for shipping values 0, 8, 9 and 0xffffffff. The native freecam fixture also verifies
+steady default/off/on gating and independence from the free-camera switch. Scene quality and performance need gameplay checks.
+
+## Shutter fix investigation
+
+The 1.4.3 `shutter` replacement is not copied into 1.1.0. It depends on the node
+`QueryBlackboardGetF32FromActorForOunce` and its `shouldUseOunceKey` input at +0x58.
+The local 1.1.0 main contains the ordinary `QueryBlackboardGetF32FromActor`, not that node or the Ounce strings.
+The actual 1.1.0 `AI/ShutterFence.root.ainb` in `Pack/AI.Global.Product.110.pack.zs` also uses the ordinary node
+and has none of `ForOunce`, `shouldUseOunceKey`, `SpeedForOunce` or `shouldUseOunceSpeed`. Its SHA-256 is
+`71c845152cd12fbba99ed00e7507706d4bc117021c67134cf4367ec901b29b56`.
+The launcher actor pack contains the ShutterFence AI/blackboard and Speed but no Ounce input.
+Applying the new formula to every ordinary blackboard float lookup would affect unrelated actors.
+Whether the 1.1.0 shrine has the same high-frame-rate launch defect remains untested; a version-specific actor
+and speed gate must be established before implementing a fix.
