@@ -18,6 +18,7 @@ STUBS = r'''
 #include <string.h>
 enum { ACTION_COUNT = 25, INPUT_BINDING_TEXT_MAX = TEXT_LIMIT };
 static unsigned version;
+static unsigned binds_gen;
 static unsigned applications;
 static char values[ACTION_COUNT][9000];
 static const char *const actions[ACTION_COUNT] = {
@@ -39,8 +40,8 @@ static void input_map_configure(void) { applications++; }
 CASES = r'''
 static void expect(unsigned want, const char *what) {
     binds_refresh();
-    if (applications != want) {
-        fprintf(stderr, "FAIL %s: applications=%u expected=%u\n", what, applications, want);
+    if (applications != want || binds_gen != want) {
+        fprintf(stderr, "FAIL %s: applications=%u generation=%u expected=%u\n", what, applications, binds_gen, want);
         exit(1);
     }
     printf("PASS %s\n", what);

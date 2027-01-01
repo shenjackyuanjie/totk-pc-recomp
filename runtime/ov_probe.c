@@ -1373,9 +1373,16 @@ int probe_services(void) {
         for (int k = 0; k < NOBS; k++)
             if (!strcmp(observers[k], n)) obs_bound++;
     }
-    for (int k = 0; k < NOV; k++)   // 1.2.1 lists no add-on content
-        CHECK(ovs[k].bound || (!RT_V143 && !strcmp(ovs[k].key, "aoc.ListAddOnContent")), "override %s matches no relocation",
-              ovs[k].name);
+    for (int k = 0; k < NOV; k++) {
+        // 1.1.0 has no relocations for these two services. The dispatch probes still call both overrides.
+        if (RT_V110 && (!strcmp(ovs[k].key, "oe.TryPopLaunchParameter") ||
+                        !strcmp(ovs[k].key, "oe.SetUserInactivityDetectionTimeExtendedUnsafe"))) {
+            CHECK(!ovs[k].bound, "unexpected relocation for %s on 1.1.0", ovs[k].name);
+        } else {
+            CHECK(ovs[k].bound || (!RT_V143 && !strcmp(ovs[k].key, "aoc.ListAddOnContent")),
+                  "override %s matches no relocation", ovs[k].name);
+        }
+    }
     for (int k = 0; k < NOBS; k++) CHECK(hostfn_observer(observers[k]), "observer %s is not linked", observers[k]);
     CHECK(obs_bound == NOBS, "%d of %d observers match a JUMP_SLOT", obs_bound, NOBS);
 

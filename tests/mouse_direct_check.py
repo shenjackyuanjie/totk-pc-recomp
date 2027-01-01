@@ -595,6 +595,10 @@ int main(void) {
         // Horse yaw: the turn ([sp+0x18]) the helper adds to +0x68 gets the degrees
         SAMPLE(100,-50); c.x[20]=(uintptr_t)input; guest_float_store((uintptr_t)lsp+0x18,0.5f);
         assert(LOAD(0x1d4070c,8)==pad_x && fabsf(LOAD(0x1d40740,0)-(0.5f-100*DEG_PER_COUNT))<1e-5f);
+        // Horse pitch adds the mouse delta to the manual turn at [sp+8], once per sample.
+        c.x[21]=(uintptr_t)input; guest_float_store((uintptr_t)lsp+8,6);
+        assert(LOAD(0x1d408f8,8)==pad_y && fabsf(LOAD(0x1d4092c,0)-(6-50*DEG_PER_COUNT))<1e-5f);
+        assert(LOAD(0x1d4092c,0)==6);
         // Wakeboard reads each axis twice: the first reads give the same values and leave the degrees to the second
         SAMPLE(100,-50); c.x[22]=(uintptr_t)input;
         float total=guest_float((uintptr_t)input+0x424);
@@ -757,9 +761,10 @@ int main(void) {
         // Horse yaw: the turn ([sp+0x18]) the helper adds to +0x68 gets the degrees
         SAMPLE(100,-50); c.x[20]=(uintptr_t)input; guest_float_store((uintptr_t)lsp+0x18,0.5f);
         assert(LOAD(0x1d4d8cc,8)==pad_x && fabsf(LOAD(0x1d4d900,0)-(0.5f-100*DEG_PER_COUNT))<1e-5f);
-        c.x[21]=(uintptr_t)input; guest_float_store((uintptr_t)cam+0x64,6);
-        assert(LOAD(0x1d4dab8,8)==pad_y && fabsf(LOAD(0x1d4db6c,1)-(6-50*DEG_PER_COUNT))<1e-5f);
-        assert(LOAD(0x1d4db6c,1)==6);
+        // Horse pitch adds the mouse delta to the manual turn at [sp+8], once per sample.
+        c.x[21]=(uintptr_t)input; guest_float_store((uintptr_t)lsp+8,6);
+        assert(LOAD(0x1d4dab8,8)==pad_y && fabsf(LOAD(0x1d4daec,0)-(6-50*DEG_PER_COUNT))<1e-5f);
+        assert(LOAD(0x1d4daec,0)==6);
         assert(input_camera_context()==INPUT_CAM_VEHICLE);
         // HorseLockOnEmpty observes the stick without taking its motion.
         SAMPLE(100,-50); c.x[26]=(uintptr_t)input;
@@ -842,6 +847,15 @@ InputMap input_map;
 int freecam_state(void) { return FREECAM_OFF; }
 // Other input entry points are linked by PE unwind metadata; reaching them is outside this script-only test.
 int input_pad_id(const char *name) { (void)name; abort(); }
+int prompts_live_active(void) { return 0; }
+void prompts_live_poll(void) { abort(); }
+bool sdl_init_subsystem(SDL_InitFlags flags) { (void)flags; abort(); }
+int input_pad_combo_gate(uint32_t mask,int *held,uint32_t raw) {
+    (void)mask;assert(!raw);*held=0;return 0;
+}
+uint64_t input_toggle_zl(InputZlToggle *state,uint64_t keys,int active,unsigned capture) {
+    (void)state;(void)active;(void)capture;return keys;
+}
 int motion_calibration_enabled(void) { abort(); }
 PlatThread *plat_thread_new(PlatThreadFn fn, void *arg, const char *name) {
     (void)fn; (void)arg; (void)name; abort();

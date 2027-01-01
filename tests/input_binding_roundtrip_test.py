@@ -19,6 +19,7 @@ STUBS = r'''
 #include "cfg.h"
 #include "input_map.h"
 enum { DRIVER_CAP = TEXT_LIMIT };
+const int rt_game_version = 110;
 static char values[ACTION_COUNT][8192];
 static unsigned char present[ACTION_COUNT];
 static unsigned saves;
